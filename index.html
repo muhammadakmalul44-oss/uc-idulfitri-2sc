@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ucapan Idul Fitri - Keluarga Agus Siswanto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-dark: #2e0249;
+            --purple-light: #570a57;
+            --gold: #d4af37;
+            --night-bg: #0a0e17; /* Background gelap untuk layar 2 */
+            --text-light: #f9f7f2;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100%;
+            background-color: var(--purple-dark);
+        }
+
+        /* --- LAYAR 1: PEMBUKA (ANIMASI UNGU) --- */
+        #screen1 {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-light) 100%);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Teks di Layar 1 ditinggikan sedikit agar tidak tertutup ombak */
+        .intro-text {
+            transform: translateY(-50px);
+            z-index: 10;
+        }
+        .intro-text h2 { font-weight: 300; margin-bottom: 0; font-size: 1.5rem; }
+        .family-name { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--gold); margin-top: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+        /* Tombol Berdenyut */
+        .btn-open {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background-color: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Animasi Ombak Halus (Layar 1) */
+        .waves {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 15vh;
+            min-height: 100px;
+            max-height: 150px;
+            z-index: 5;
+        }
+
+        .parallax > use {
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; fill: rgba(255,255,255,0.7); }
+        .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; fill: rgba(255,255,255,0.5); }
+        .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; fill: rgba(255,255,255,0.3); }
+        .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; fill: rgba(255,255,255,1); }
+
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px,0,0); }
+            100% { transform: translate3d(85px,0,0); }
+        }
+
+        /* --- LAYAR 2: ISI (NIGHT MODE & BINTANG JATUH) --- */
+        #screen2 {
+            height: 100vh;
+            position: absolute;
+            top: 100%;
+            left: 0; width: 100%;
+            background-color: var(--night-bg);
+            transition: top 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+            color: var(--text-light);
+            z-index: 2;
+        }
+
+        /* Canvas untuk efek bintang jatuh */
+        #starfield {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none; /* Agar tidak mengganggu klik */
+        }
+
+        /* Slider Foto Adaptif */
+        /* Slider dengan Rasio Landscape 16:9 */
+        .slider-container {
+            width: 95%; /* Lebih lebar sedikit agar puas dilihatnya */
+            max-width: 600px;
+            margin: 40px 0 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            background: #000;
+            /* Membuat bingkai selalu 16:9 apapun perangkatnya */
+            aspect-ratio: 16 / 9; 
+            border: 2px solid var(--gold); /* Bingkai emas tipis */
+        }
+
+        .slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 100%; /* Memenuhi tinggi bingkai landscape */
+            flex-shrink: 0;
+            /* 'cover' memastikan foto memenuhi bingkai tanpa sisa ruang. 
+               Jika foto aslimu portrait, bagian atas/bawah akan terpotong sedikit 
+               agar tetap landscape dan penuh. */
+            object-fit: cover; 
+            object-position: center; /* Fokus ke tengah foto */
+        }
+
+        /* Penyesuaian tombol navigasi agar lebih pas di bingkai landscape */
+        .nav-btn {
+            background: rgba(0,0,0,0.5);
+            padding: 8px;
+            font-size: 0.8rem;
+        }
+
+        .message-box {
+            padding: 20px;
+            text-align: center;
+            max-width: 85%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .message-box h1 { color: var(--gold); font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 5px; }
+        .separator { color: var(--gold); font-size: 1.2rem; margin: 10px 0; }
+        
+        /* Navigasi Slider */
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.2); color: white; border: none; 
+            padding: 12px; border-radius: 50%; cursor: pointer; z-index: 11;
+            backdrop-filter: blur(2px);
+        }
+        .prev { left: 10px; } .next { right: 10px; }
+
+        /* Media Query untuk layar sangat kecil */
+        @media (max-width: 360px) {
+            .family-name { font-size: 2.2rem; }
+            .message-box h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1">
+        <div class="intro-text">
+            <h2>Assalamualaikum,</h2>
+            <p>Ada ucapan khusus untuk Anda dari</p>
+            <div class="family-name">Keluarga Agus Siswanto</div>
+        </div>
+        <button class="btn-open" onclick="openGreeting()">Buka Ucapan</button>
+
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" />
+                <use xlink:href="#gentle-wave" x="48" y="3" />
+                <use xlink:href="#gentle-wave" x="48" y="5" />
+                <use xlink:href="#gentle-wave" x="48" y="7" />
+            </g>
+        </svg>
+    </div>
+
+    <div id="screen2">
+        <canvas id="starfield"></canvas>
+
+        <div class="slider-container">
+            <div class="slides" id="slides">
+                <img src="https://image2url.com/r2/default/images/1774228412239-664147bd-14e7-472f-9d93-55d3b5d78be7.jpeg" alt="Foto Keluarga 1">
+                <img src="https://image2url.com/r2/default/images/1774228462450-f79f57d6-51b7-465c-8003-75db2151e749.jpeg" alt="Foto Keluarga 2">
+                <img src="https://image2url.com/r2/default/images/1774228486594-997f4c82-a64a-4c2a-be29-eff169a8fc5e.jpeg" alt="Foto Keluarga 3">
+            </div>
+            <button class="nav-btn prev" onclick="moveSlide(-1)">❮</button>
+            <button class="nav-btn next" onclick="moveSlide(1)">❯</button>
+        </div>
+
+        <div class="message-box">
+            <h1>Selamat Hari Raya Idul Fitri</h1>
+            <div class="separator">✦ 1 Syawal 1447 H ✦</div>
+            <p>Di hari yang fitri ini, kami sekeluarga memohon maaf atas segala khilaf baik kata maupun perbuatan.</p>
+            <p>Semoga Allah SWT menerima amal ibadah kita dan mempertemukan kita dengan Ramadhan berikutnya.</p>
+            <br>
+            <p><em>Mohon Maaf Lahir dan Batin</em></p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://image2url.com/r2/default/audio/1773443789898-d500eecf-a4f5-43f4-b5a5-cdd9b62e1b0c.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openGreeting() {
+            // Animasi transisi ke layar 2
+            document.getElementById('screen1').style.transform = 'translateY(-100%)';
+            document.getElementById('screen2').style.top = '0';
+            
+            // Putar musik
+            const music = document.getElementById('bgMusic');
+            music.play().catch(error => {
+                console.log("Autoplay dicegah browser.");
+            });
+
+            // Mulai efek bintang jatuh
+            initStarfield();
+        }
+
+        // --- Logika Slider Adaptif ---
+        let currentSlide = 0;
+        function moveSlide(n) {
+            const slidesContainer = document.getElementById('slides');
+            const totalSlides = document.querySelectorAll('#slides img').length;
+            
+            currentSlide = (currentSlide + n + totalSlides) % totalSlides;
+            slidesContainer.style.transform = `translateX(${-currentSlide * 100}%)`;
+        }
+
+        // --- Efek Bintang Jatuh Perlahan ---
+        function initStarfield() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            
+            // Atur ukuran canvas sesuai layar 2
+            const container = document.getElementById('screen2');
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+
+            const stars = [];
+            const numStars = 50; // Jumlah bintang jatuh
+
+            // Buat objek bintang
+            for (let i = 0; i < numStars; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    length: Math.random() * 2 + 1,
+                    speed: Math.random() * 1 + 0.5, // Kecepatan pelan
+                    opacity: Math.random() * 0.7 + 0.3
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < numStars; i++) {
+                    const star = stars[i];
+                    
+                    // Gambar garis bintang
+                    ctx.beginPath();
+                    ctx.moveTo(star.x, star.y);
+                    ctx.lineTo(star.x - star.length * 2, star.y + star.length * 5); // Arah serong bawah
+                    ctx.strokeStyle = `rgba(212, 175, 55, ${star.opacity})`; // Warna emas
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    // Update posisi
+                    star.y += star.speed;
+                    star.x -= star.speed * 0.3; // Sedikit bergeser horizontal
+
+                    // Jika keluar layar, reset ke atas
+                    if (star.y > canvas.height) {
+                        star.y = -10;
+                        star.x = Math.random() * canvas.width;
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        }
+    </script>
+</body>
+</html>
